@@ -5,64 +5,80 @@
 </style></head>
 <body><header><div class="brand"><div class="mark" aria-hidden="true">MS</div><div><strong>Min Sparkesykkel-ID</strong><small>Min side</small></div></div><button class="light" id="logout" hidden>Logg ut</button></header>
 <main>
-<section class="panel login" id="login"><h1>Mitt eiendelspass</h1><p>Logg inn med e-post. Du mottar en innloggingslenke og trenger ikke passord.</p><div class="notice"><strong>Testversjon</strong><br>Kun MS-000001 og eksisterende administratorkonto. Ingen ekte kundedata.</div><form id="loginForm"><label for="email">E-postadresse</label><input id="email" type="email" autocomplete="email" required><div class="actions"><button id="loginButton" type="submit" disabled>Send innloggingslenke</button></div></form><div class="message" id="loginMsg" role="status" aria-live="polite">Klargjør innlogging …</div></section>
+<section class="panel login" id="login"><h1>Mitt eiendelspass</h1><p>Logg inn med e-post. Du mottar en innloggingslenke og trenger ikke passord.</p><div class="notice" id="loginNotice">Bruk e-postadressen fra bestillingen. Brikken er allerede aktivert av leverandøren.</div><form id="loginForm"><label for="email">E-postadresse</label><input id="email" type="email" autocomplete="email" required><div class="actions"><button id="loginButton" type="submit" disabled>Send innloggingslenke</button></div></form><div class="message" id="loginMsg" role="status" aria-live="polite">Klargjør innlogging …</div></section>
 <section id="dashboard" hidden>
-<div class="cardtop"><div><h1>Min sparkesykkel</h1><p>Digitalt eiendelspass og privat kontrollpanel.</p></div><button id="refresh" type="button" class="secondary">Oppdater</button></div>
-<div class="notice"><strong>Kun eiertest.</strong> Brikken er allerede programmert og aktivert av leverandøren. Dette er ikke en ordinær kundekonto. Eierskifte kommer i et eget sikkerhetstrinn.</div>
+<div class="cardtop"><div><h1>Mine sparkesykler</h1><p>Digitalt eiendelspass og privat kontrollpanel.</p></div><button id="refresh" type="button" class="secondary">Oppdater</button></div>
+<div class="notice" id="dashNotice">Velg sparkesykkelen du vil se. Brikken er ferdig aktivert; du trenger ikke aktivere den selv.</div>
 <div id="dashMsg" class="message" role="status" aria-live="polite"></div>
-<section id="unlinked" class="panel" hidden><h2>Ingen tilknyttet testbrikke</h2><p>For denne testen kan administratoren knytte MS-000001 til sin egen konto. Dette programmerer eller aktiverer ikke brikken på nytt.</p><button id="linkOwner" type="button">Koble MS-000001 til min testkonto</button></section>
-<div id="ownerView" class="layout" hidden>
-<section class="panel passport"><div class="cardtop"><div><small>Digitalt eiendelspass</small><h1 id="code"></h1><p id="asset"></p></div><span id="badge" class="badge"></span></div><div class="facts"><div><small>Merke</small><strong id="brand"></strong></div><div><small>Modell</small><strong id="model"></strong></div><div><small>Farge</small><strong id="color"></strong></div><div><small>Serienummer (privat)</small><strong id="serial"></strong></div><div><small>Aktivert</small><strong id="activated"></strong></div><div><small>Testgodkjent</small><strong id="approved"></strong></div></div><div class="actions"><a class="button secondary" href="https://mindyreide.no/min-sparkesykkel-id.html?id=MS-000001" target="_blank" rel="noopener">Se offentlig skanneside</a></div></section>
+<section id="unlinked" class="panel" hidden><h2 id="emptyTitle">Ingen tilknyttet sparkesykkel</h2><p id="emptyText">Kontroller at du er innlogget med e-postadressen fra bestillingen, og at brikken er ferdig klargjort og sendt.</p><button id="linkOwner" type="button">Koble MS-000001 til min testkonto</button></section>
+<section id="chooseAsset" class="panel" hidden><label for="assetSelect">Velg sparkesykkel</label><select id="assetSelect" style="width:100%;font:inherit;padding:12px;border:1px solid #bdcec5;border-radius:9px"></select></section><div id="ownerView" class="layout" hidden>
+<section class="panel passport"><div class="cardtop"><div><small>Digitalt eiendelspass</small><h1 id="code"></h1><p id="asset"></p></div><span id="badge" class="badge"></span></div><div class="facts"><div><small>Merke</small><strong id="brand"></strong></div><div><small>Modell</small><strong id="model"></strong></div><div><small>Farge</small><strong id="color"></strong></div><div><small>Serienummer (privat)</small><strong id="serial"></strong></div><div><small>Aktivert</small><strong id="activated"></strong></div><div><small>Godkjent</small><strong id="approved"></strong></div></div><div class="actions"><a class="button secondary" id="publicLink" href="#" target="_blank" rel="noopener">Se offentlig skanneside</a></div></section>
 <section class="panel"><h2>Endre status</h2><p>Status vises på skannesiden. Endringen sender ingen SMS eller e-post.</p><div class="statusButtons"><button type="button" class="secondary" data-status="normal">Normal – i min besittelse</button><button type="button" class="secondary" data-status="savnet">Savnet</button><button type="button" class="secondary danger" data-status="stjalet">Stjålet</button></div><p id="changed" class="muted"></p><div id="statusMsg" class="message" aria-live="polite"></div></section>
-<section class="panel"><h2>Servicehistorikk</h2><p id="serviceCount" class="count"></p><div id="serviceList" class="entries"></div><form id="serviceForm"><label for="serviceDate">Servicedato</label><input id="serviceDate" type="date" required min="1900-01-01"><label for="serviceWork">Utført arbeid</label><input id="serviceWork" maxlength="100" required placeholder="Eksempel: byttet bremseklosser"><label for="serviceNote">Notat (valgfritt)</label><textarea id="serviceNote" maxlength="1000" placeholder="Bruk kun fiktive opplysninger i testen."></textarea><div class="actions"><button type="submit" id="addService">Lagre service</button></div></form><div class="message" id="serviceMsg" aria-live="polite"></div></section>
-<section class="panel passport"><h2>Funnmeldinger</h2><p>Her finner du testmeldinger knyttet til din sparkesykkel. Ingen andre eiere eller personopplysninger vises.</p><div id="foundList" class="entries"></div></section>
-</div></section><footer>Min Sparkesykkel-ID · Privat eiertest 0.1</footer></main>
+<section class="panel"><h2>Servicehistorikk</h2><p id="serviceCount" class="count"></p><div id="serviceList" class="entries"></div><form id="serviceForm"><label for="serviceDate">Servicedato</label><input id="serviceDate" type="date" required min="1900-01-01"><label for="serviceWork">Utført arbeid</label><input id="serviceWork" maxlength="100" required placeholder="Eksempel: byttet bremseklosser"><label for="serviceNote">Notat (valgfritt)</label><textarea id="serviceNote" maxlength="1000" placeholder="Ikke ta med personopplysninger i servicehistorikken."></textarea><div class="actions"><button type="submit" id="addService">Lagre service</button></div></form><div class="message" id="serviceMsg" aria-live="polite"></div></section>
+<section class="panel passport"><h2>Funnmeldinger</h2><p>Her finner du funnmeldinger til denne sparkesykkelen. Kontaktopplysninger som finneren har valgt å dele, er private.</p><div id="foundList" class="entries"></div></section>
+</div></section><footer>Min Sparkesykkel-ID · Privat eiendelspass <p><a id="modeLink" href="?test=1">Administrativ eiertest</a></p></footer></main>
 <script type="module">
 const $=id=>document.getElementById(id);
 const URL_PROJECT='https://kxudiviidwwwclbzgdyx.supabase.co', PUBLIC_KEY='sb_publishable_EaSgrgWqXKnaRRRkKparWA_ZmmRG8QH';
-const REDIRECT='https://mindyreide.no/ms-eier.html', PREFIX='min_sparkesykkel_id_eiertest_';
-let sb,busy=false,loggedIn=false,current=null,generation=0;
+const isTest=new URLSearchParams(location.search).get('test')==='1';
+const REDIRECT='https://mindyreide.no/ms-eier.html', PREFIX=isTest?'min_sparkesykkel_id_eiertest_':'min_sparkesykkel_id_kundeeier_';
+$('linkOwner').hidden=!isTest;
+if(isTest){$('loginNotice').textContent='Kun MS-000001 og eksisterende administratorkonto. Ingen ekte kundedata.';$('dashNotice').textContent='Administrativ eiertest. Ingen ekte kundebrikker vises.';$('emptyTitle').textContent='Ingen tilknyttet testbrikke';$('emptyText').textContent='Administrator kan knytte MS-000001 til egen konto.';$('modeLink').href='ms-eier.html';$('modeLink').textContent='Til kundens eiendelspass'}
+let sb,busy=false,loggedIn=false,current=null,generation=0,items=[],activeUid=null;
 const statuses={normal:'Normal',savnet:'Savnet',stjalet:'Stjålet'};
 const fmt=d=>d?new Date(d).toLocaleString('nb-NO',{dateStyle:'short',timeStyle:'short'}):'–';
 const dateOnly=d=>d?String(d).slice(0,10).split('-').reverse().join('.'):'–';
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Oslo'});
 function message(id,text,error=false){$(id).textContent=text;$(id).classList.toggle('error',error)}
-function setBusy(v){busy=v;for(const id of ['loginButton','logout','refresh','linkOwner','addService'])$(id).disabled=v;document.querySelectorAll('[data-status]').forEach(b=>b.disabled=v||!current||b.dataset.status===current.status)}
-function clearPrivate(){generation++;loggedIn=false;current=null;$('login').hidden=false;$('dashboard').hidden=true;$('logout').hidden=true;$('ownerView').hidden=true;$('unlinked').hidden=true;for(const id of ['code','asset','brand','model','color','serial','activated','approved','badge','changed','serviceCount','serviceList','foundList','dashMsg','statusMsg','serviceMsg'])$(id).textContent='';$('serviceForm').reset()}
+function setBusy(v){busy=v;for(const id of ['loginButton','logout','refresh','linkOwner','addService','assetSelect'])$(id).disabled=v;document.querySelectorAll('[data-status]').forEach(b=>b.disabled=v||!current||b.dataset.status===current.status)}
+function clearPrivate(){generation++;loggedIn=false;current=null;items=[];activeUid=null;$('assetSelect').replaceChildren();$('chooseAsset').hidden=true;$('login').hidden=false;$('dashboard').hidden=true;$('logout').hidden=true;$('ownerView').hidden=true;$('unlinked').hidden=true;for(const id of ['code','asset','brand','model','color','serial','activated','approved','badge','changed','serviceCount','serviceList','foundList','dashMsg','statusMsg','serviceMsg'])$(id).textContent='';$('serviceForm').reset()}
 async function rpc(name,args){const {data,error}=await sb.rpc(PREFIX+name,args);if(error)throw error;return data}
 function entry(root,title,body,date){const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),small=document.createElement('small');h.textContent=title;p.textContent=body||'';small.textContent=date;a.append(h);if(body)a.append(p);a.append(small);root.append(a)}
 function render(d){
  current=d;
  $('unlinked').hidden=!!d;$('ownerView').hidden=!d;
  if(!d)return;
+ $('publicLink').href='https://mindyreide.no/min-sparkesykkel-id.html?id='+encodeURIComponent(d.kode);
  for(const [id,value] of Object.entries({code:d.kode,asset:d.merke+' '+d.modell,brand:d.merke,model:d.modell,color:d.farge,serial:d.serienummer,activated:fmt(d.aktivert_at),approved:fmt(d.godkjent_at),changed:'Sist endret: '+fmt(d.status_endret_at)}))$(id).textContent=value||'–';
  const badge=$('badge');badge.textContent=statuses[d.status]||'Ukjent';badge.className='badge '+(d.status==='savnet'?'savnet':d.status==='stjalet'?'stjalet':'');
  for(const b of document.querySelectorAll('[data-status]')){const selected=b.dataset.status===d.status;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected));b.disabled=busy||selected}
  const service=Array.isArray(d.service)?d.service:[],found=Array.isArray(d.funn)?d.funn:[];
  $('serviceCount').textContent=service.length?service.length+' servicepost(er)':'Ingen serviceposter ennå.';
  $('serviceList').replaceChildren();for(const x of service)entry($('serviceList'),x['utført_arbeid'],x.notat,dateOnly(x.servicedato));
- $('foundList').replaceChildren();if(!found.length)$('foundList').textContent='Ingen testfunnmeldinger ennå.';
- for(const x of found)entry($('foundList'),'Testfunn – '+(x.sted||'Teststed'),x.melding,fmt(x.opprettet));
+ $('foundList').replaceChildren();if(!found.length)$('foundList').textContent='Ingen funnmeldinger ennå.';
+ for(const x of found)entry($('foundList'),(isTest?'Testfunn – ':'Funn – ')+(x.sted||'Ukjent sted'),[x.melding,x.kontakt&&x.kontakt!=='Ikke oppgitt'?'Kontakt: '+x.kontakt:''].filter(Boolean).join(' · '),fmt(x.opprettet));
 }
-async function load(){const g=generation,d=await rpc('hent');if(g!==generation)return;if(d!==null&&(d?.er_test!==true||d?.kode!=='MS-000001'))throw new Error('Uventet svar fra eierregisteret.');render(d)}
+async function load(){
+ const g=generation;const old=current?.kode;
+ if(!isTest)await rpc('koble');
+ const d=await rpc('hent');if(g!==generation)return;
+ if(isTest){if(d!==null&&(d?.er_test!==true||d?.kode!=='MS-000001'))throw new Error('Uventet svar fra eierregisteret.');items=d?[d]:[]}
+ else{if(!Array.isArray(d)||d.some(x=>x.er_test!==false||!/^MS-[0-9]{6,}$/.test(x.kode)))throw new Error('Uventet svar fra eierregisteret.');items=d}
+ const sel=$('assetSelect');sel.replaceChildren();
+ for(const x of items){const opt=document.createElement('option');opt.value=x.kode;opt.textContent=x.kode+' · '+x.merke+' '+x.modell;sel.append(opt)}
+ const next=items.find(x=>x.kode===old)||items[0]||null;
+ if(next)sel.value=next.kode;
+ $('chooseAsset').hidden=items.length<2;render(next);
+}
+$('assetSelect').addEventListener('change',()=>{if(busy)return;$('serviceForm').reset();$('serviceDate').value=today();message('serviceMsg','');message('statusMsg','');render(items.find(x=>x.kode===$('assetSelect').value)||null)});
 async function openDashboard(){const g=generation;await load();if(g!==generation)return;loggedIn=true;$('dashboard').hidden=false;$('login').hidden=true;$('logout').hidden=false;message('dashMsg','Innlogging bekreftet.');message('loginMsg','')}
 $('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();if(busy||!sb)return;setBusy(true);message('loginMsg','Ber om innloggingslenke …');
- try{const {error}=await sb.auth.signInWithOtp({email:$('email').value.trim(),options:{shouldCreateUser:false,emailRedirectTo:REDIRECT}});if(error)throw error;message('loginMsg','Forespørselen er sendt. Sjekk e-post og søppelpost. Åpne lenken på denne enheten.')}
+ try{const {error}=await sb.auth.signInWithOtp({email:$('email').value.trim(),options:{shouldCreateUser:!isTest,emailRedirectTo:REDIRECT}});if(error)throw error;message('loginMsg','Forespørselen er sendt. Sjekk e-post og søppelpost. Åpne lenken på denne enheten.')}
  catch(e){message('loginMsg','Kunne ikke sende lenke: '+(e.message||'Ukjent feil'),true)}finally{setBusy(false)}
 });
 $('logout').addEventListener('click',async()=>{if(busy)return;setBusy(true);clearPrivate();try{const {error}=await sb.auth.signOut({scope:'local'});if(error)throw error;message('loginMsg','Du er logget ut.')}catch(e){message('loginMsg','Skjermen er tømt. Utlogging kunne ikke bekreftes.',true)}finally{setBusy(false)}});
 $('refresh').addEventListener('click',async()=>{if(busy||!loggedIn)return;setBusy(true);try{await load();message('dashMsg','Oppdatert.')}catch(e){message('dashMsg',e.message,true)}finally{setBusy(false)}});
-$('linkOwner').addEventListener('click',async()=>{if(busy||!loggedIn||!confirm('Knytte den godkjente testbrikken MS-000001 til egen administratorkonto?'))return;setBusy(true);try{await rpc('koble');await load();message('dashMsg','Testbrikken er knyttet til kontoen.')}catch(e){message('dashMsg',e.message,true)}finally{setBusy(false)}});
+$('linkOwner').addEventListener('click',async()=>{if(!isTest||busy||!loggedIn||!confirm('Knytte den godkjente testbrikken MS-000001 til egen administratorkonto?'))return;setBusy(true);try{await rpc('koble');await load();message('dashMsg','Testbrikken er knyttet til kontoen.')}catch(e){message('dashMsg',e.message,true)}finally{setBusy(false)}});
 for(const b of document.querySelectorAll('[data-status]'))b.addEventListener('click',async()=>{
  const next=b.dataset.status;if(busy||!loggedIn||!current||current.status===next||!statuses[next])return;
- if(!confirm('Endre testbrikkens offentlige status til '+statuses[next]+'?'))return;setBusy(true);let saved=false;
- try{await rpc('status',{p_status:next});saved=true;await load();message('statusMsg','Status er oppdatert.')}
+ if(!confirm('Endre sparkesykkelens offentlige status til '+statuses[next]+'?'))return;setBusy(true);let saved=false;
+ try{await rpc('status',{p_status:next,...(isTest?{}:{p_kode:current.kode})});saved=true;await load();message('statusMsg','Status er oppdatert.')}
  catch(e){message('statusMsg',(saved?'Status ble lagret, men oversikten må oppdateres: ':'Kunne ikke endre status: ')+e.message,true)}finally{setBusy(false)}
 });
 $('serviceForm').addEventListener('submit',async e=>{
  e.preventDefault();if(busy||!loggedIn||!current)return;setBusy(true);let saved=false;
- try{const data=await rpc('service',{p_dato:$('serviceDate').value,p_arbeid:$('serviceWork').value.trim(),p_notat:$('serviceNote').value.trim()});if(data?.lagret!==true)throw new Error('Uventet svar fra databasen.');saved=true;$('serviceForm').reset();$('serviceDate').value=today();await load();message('serviceMsg','Testservice lagret.')}
+ try{const data=await rpc('service',{p_dato:$('serviceDate').value,p_arbeid:$('serviceWork').value.trim(),p_notat:$('serviceNote').value.trim(),...(isTest?{}:{p_kode:current.kode})});if(data?.lagret!==true)throw new Error('Uventet svar fra databasen.');saved=true;$('serviceForm').reset();$('serviceDate').value=today();await load();message('serviceMsg','Service lagret.')}
  catch(e){message('serviceMsg',(saved?'Service ble lagret. Oppdater oversikten: ':'Kunne ikke lagre service: ')+e.message,true)}finally{setBusy(false)}
 });
 $('serviceDate').max=today();$('serviceDate').value=today();
@@ -71,9 +87,9 @@ try{
  const hp=new URLSearchParams(location.hash.slice(1)),qp=new URLSearchParams(location.search);
  const redirectError=hp.has('error')||hp.has('error_code')||qp.has('error')||qp.has('error_code');
  sb=createClient(URL_PROJECT,PUBLIC_KEY,{auth:{persistSession:true,storageKey:'min-sparkesykkel-id-eiertest-auth',autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
- sb.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'&&loggedIn){clearPrivate();message('loginMsg','Økten er avsluttet. Logg inn på nytt.')}});
+ sb.auth.onAuthStateChange((event,session)=>{if((event==='SIGNED_OUT'&&loggedIn)||(loggedIn&&session?.user?.id&&activeUid&&session.user.id!==activeUid)){clearPrivate();message('loginMsg','Økten er endret. Last siden på nytt.')}});
  setBusy(true);
- try{if(redirectError){await sb.auth.signOut({scope:'local'});history.replaceState(null,'',location.pathname);message('loginMsg','Lenken er utløpt eller ugyldig. Be om ny lenke.',true)}else{const{data:{session},error}=await sb.auth.getSession();if(error)throw error;if(session){message('loginMsg','Henter eiendelspass …');await openDashboard()}else message('loginMsg','')}}
+ try{if(redirectError){await sb.auth.signOut({scope:'local'});history.replaceState(null,'',location.pathname);message('loginMsg','Lenken er utløpt eller ugyldig. Be om ny lenke.',true)}else{const{data:{session},error}=await sb.auth.getSession();if(error)throw error;if(session){activeUid=session.user?.id||null;message('loginMsg','Henter eiendelspass …');await openDashboard()}else message('loginMsg','')}}
  catch(e){await sb.auth.signOut({scope:'local'}).catch(()=>{});clearPrivate();message('loginMsg','Innlogging kunne ikke fullføres: '+e.message,true)}finally{setBusy(false)}
 }catch(e){message('loginMsg','Kunne ikke starte innlogging. Last siden på nytt.',true)}
 </script></body></html>
