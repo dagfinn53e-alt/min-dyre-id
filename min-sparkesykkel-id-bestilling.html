@@ -22,13 +22,17 @@
 <div class="field"><label for="interestDelivery">Ønsket levering</label><select id="interestDelivery"><option value="post">Post · 39 kr</option><option value="pickup">Henting etter avtale · gratis</option><option value="unknown">Avtales senere</option></select></div>
 </div>
 <div class="reviewbox"><strong>Veiledende pris: <span id="interestTotal">238 kr</span></strong><p class="fine" style="margin:4px 0 0">Endelig pris og levering avklares før et eventuelt kjøp.</p></div>
-<p class="fine">Vi ber ikke om adresse, serienummer eller telefon her. Forespørselen sendes fra din egen e-postkonto til Dagfinn Erland. Opplysningene brukes til å svare på forespørselen.</p>
-<div class="actions"><a class="btn" id="interestMail" href="mailto:dagfinn53e@gmail.com?subject=Foresp%C3%B8rsel%20om%20Sparkesykkel-ID">Åpne e-post og send forespørsel</a><button type="button" class="btn light" id="interestCopy">Kopier melding</button></div>
-<div class="notice" style="margin-top:15px"><strong>Husk å trykke Send i e-postprogrammet.</strong> Forespørselen er ikke sendt før du sender e-posten. Bruker du Gmail eller annen nettbasert e-post, kan du kopiere meldingen og sende til <a href="mailto:dagfinn53e@gmail.com">dagfinn53e@gmail.com</a>.</div>
-<p id="interestFeedback" class="fine" role="status" aria-live="polite" style="margin:10px 0 0"></p>
-<label for="interestText" class="fine">Din melding (kan også kopieres manuelt)</label>
-<textarea id="interestText" readonly rows="7" style="display:block;width:100%;padding:12px;border-radius:10px;border:1px solid #b9cac3;font:inherit;resize:vertical" aria-label="Forespørselstekst"></textarea>
-<noscript><p>JavaScript er slått av. Send en e-post direkte til <a href="mailto:dagfinn53e@gmail.com">dagfinn53e@gmail.com</a> med ønsket pakke og levering.</p></noscript>
+<div class="two">
+<div class="field"><label for="interestName">Navn</label><input id="interestName" autocomplete="name" required minlength="2" maxlength="80" placeholder="Ditt navn"></div>
+<div class="field"><label for="interestEmail">E-postadresse</label><input id="interestEmail" type="email" autocomplete="email" required maxlength="254" placeholder="din@epost.no"></div>
+</div>
+<div style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)" aria-hidden="true"><label for="interestTrap">La stå tomt</label><input id="interestTrap" tabindex="-1" autocomplete="off"></div>
+<p class="fine">Navn, e-postadresse og produktvalg sendes til Dagfinn Erland via e-posttjenesten Resend for å følge opp forespørselen. Ingen konto eller betaling opprettes. Kontakt: <a href="mailto:dagfinn53e@gmail.com">dagfinn53e@gmail.com</a>.</p>
+<label class="check"><input required type="checkbox" id="interestConfirm"><span>Jeg ønsker å sende en uforpliktende forespørsel og bli kontaktet på e-post.</span></label>
+<div class="actions"><button type="submit" class="btn wide" id="interestSend" disabled>Send forespørsel</button></div>
+<div id="interestFeedback" role="status" aria-live="polite" style="margin-top:15px"></div>
+<p class="fine" style="margin-top:12px">Har du spørsmål? Skriv til <a href="mailto:dagfinn53e@gmail.com">dagfinn53e@gmail.com</a>.</p>
+<noscript><p>JavaScript er slått av. Du kan kontakte oss på e-post.</p></noscript>
 </form>
 </section>
 <div class="flow hidden" aria-label="Bestillingssteg"><div class="step active" data-step="1"><span>1</span> Brikke og utstyr</div><div class="step" data-step="2"><span>2</span> Levering</div><div class="step" data-step="3"><span>3</span> Bekreftelse</div></div>
@@ -45,28 +49,43 @@
 <section class="card hidden" id="complete" aria-live="polite"><div class="success"><h2>✓ Bestillingsforespørsel mottatt!</h2><p class="noMargin">Forespørselen er lagret. Leverandøren kontakter deg for å avtale betaling og levering. Ingen penger er trukket.</p></div><h3>Din kvittering</h3><div id="receipt"></div><div class="notice" style="margin-top:18px">Brikken blir programmert, aktivert og testet av leverandøren før utsendelse. Du trenger ikke aktivere den selv.</div><div class="actions"><a class="btn light" href="min-sparkesykkel-id-forside.html">Til forsiden</a><button class="btn" type="button" id="restart">Ny bestillingsforespørsel</button></div></section>
 </div><aside class="card summary"><h2>Din bestilling</h2><div class="row"><span id="packName">Standard · 1 brikke</span><strong id="packPrice">199 kr</strong></div><div class="row"><span>Levering</span><strong id="shipPrice">39 kr</strong></div><div class="row total"><span>Totalt</span><strong id="total">238 kr</strong></div><div class="details"><div><span class="tick">✓</span> Ferdig programmert og aktivert</div><div><span class="tick">✓</span> Digitalt eiendelspass</div><div><span class="tick">✓</span> Funnvarsling og tyveristatus</div><div><span class="tick">✓</span> Servicehistorikk</div><div><span class="tick">✓</span> Ingen app eller abonnement</div></div><p class="fine">Betaling etter avtale. NFC-brikken er ikke en GPS-sporer.</p></aside></div></form></main><footer class="footer"><div class="wrap">Min Sparkesykkel-ID · Betaling etter avtale · Digitalt eiendelspass</div></footer>
 <script>
-(()=> {
- const form=document.getElementById('interestForm');
- const by=id=>document.getElementById(id);
+(()=>{
+ const form=document.getElementById('interestForm'),by=id=>document.getElementById(id);
+ const feedback=by('interestFeedback'),btn=by('interestSend');
+ const endpoint='https://kxudiviidwwwclbzgdyx.supabase.co/functions/v1/min-sparkesykkel-id-foresporsel';
+ const publicKey='sb_publishable_EaSgrgWqXKnaRRRkKparWA_ZmmRG8QH';
+ let busy=false,locked=false;
  if(new URLSearchParams(location.search).get('pakke')==='familie')form.querySelector('[value="family"]').checked=true;
  function refresh(){
-   const family=form.querySelector('input[name="interestPackage"]:checked').value==='family';
+   const price=form.querySelector('input[name="interestPackage"]:checked').value==='family'?349:199;
    const delivery=by('interestDelivery').value;
-   const price=family?349:199;
    by('interestTotal').textContent=delivery==='unknown'?price+' kr + eventuell frakt':(price+(delivery==='post'?39:0))+' kr';
-   const text=['Hei!','', 'Jeg er interessert i Min Sparkesykkel-ID.', 'Pakke: '+(family?'Familiepakke (3 brikker)':'Standard (1 brikke)'), 'Ønsket farge: '+by('interestColor').value, 'Ønsket levering: '+by('interestDelivery').selectedOptions[0].textContent,'Veiledende pris: '+by('interestTotal').textContent,'','Dette er en uforpliktende forespørsel. Ta gjerne kontakt med meg på e-post.','', 'Med vennlig hilsen'].join('\r\n');
-   by('interestText').value=text;
-   by('interestMail').href='mailto:dagfinn53e@gmail.com?subject='+encodeURIComponent('Forespørsel om Sparkesykkel-ID')+'&body='+encodeURIComponent(text);
-   by('interestFeedback').textContent='';
  }
- form.addEventListener('submit',e=>e.preventDefault());
- form.addEventListener('change',refresh);
- by('interestCopy').addEventListener('click',async()=>{
-   const field=by('interestText');
-   try{await navigator.clipboard.writeText(field.value);by('interestFeedback').textContent='Meldingen er kopiert. Lim den inn i en ny e-post.'}
-   catch{field.focus();field.select();by('interestFeedback').textContent='Meldingen er markert. Kopier den manuelt.'}
+ form.addEventListener('change',refresh);refresh();btn.disabled=false;
+ function info(message,success=false){feedback.className=success?'success':'alert';feedback.textContent=message;}
+ form.addEventListener('submit',async e=>{
+   e.preventDefault();if(busy||locked||!form.reportValidity())return;
+   const name=by('interestName').value.trim(),email=by('interestEmail').value.trim();
+   if(name.length<2||!email){info('Kontroller navn og e-post.');return;}
+   if(!crypto.randomUUID){info('Åpne siden på mindyreide.no for å sende forespørselen.');return;}
+   const payload={id:crypto.randomUUID(),pakke:form.querySelector('input[name="interestPackage"]:checked').value,farge:by('interestColor').value,levering:by('interestDelivery').value,navn:name,epost:email,honeypot:by('interestTrap').value,bekreft:by('interestConfirm').checked};
+   busy=true;btn.disabled=true;btn.textContent='Sender …';feedback.textContent='';
+   try{
+     const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',apikey:publicKey},body:JSON.stringify(payload),signal:AbortSignal.timeout(25000)});
+     const result=await response.json().catch(()=>null);
+     if(response.ok&&result?.ok===true){
+       locked=true;info('✓ Forespørselen er sendt! Vi svarer på e-post. Ingen ordre eller betaling er opprettet.',true);
+       form.reset();refresh();btn.textContent='Forespørsel sendt';
+       form.querySelectorAll('input,select').forEach(el=>el.disabled=true);
+     }else if(response.status===400||response.status===429){
+       info(typeof result?.melding==='string'?result.melding:'Kontroller opplysningene eller prøv senere.');
+     }else{
+       locked=true;info('Sendingen kunne ikke bekreftes. Kontakt dagfinn53e@gmail.com før du eventuelt prøver på nytt.');
+     }
+   }catch{
+     locked=true;info('Sendingen kunne ikke bekreftes. Kontakt dagfinn53e@gmail.com før du eventuelt prøver på nytt.');
+   }finally{busy=false;btn.disabled=locked;if(!locked)btn.textContent='Send forespørsel';else if(btn.textContent==='Sender …')btn.textContent='Sending ikke bekreftet';}
  });
- refresh();
 })();
 </script>
 <script type="module">
