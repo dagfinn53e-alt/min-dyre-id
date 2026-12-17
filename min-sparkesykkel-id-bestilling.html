@@ -21,13 +21,13 @@
 <div class="field"><label for="interestColor">Ønsket brikkefarge</label><select id="interestColor"><option>Svart</option><option>Hvit</option><option>Rød</option><option>Blå</option><option>Usikker</option></select></div>
 <div class="field"><label for="interestDelivery">Ønsket levering</label><select id="interestDelivery"><option value="post">Post · 39 kr</option><option value="pickup">Henting etter avtale · gratis</option><option value="unknown">Avtales senere</option></select></div>
 </div>
-<div class="reviewbox"><strong>Veiledende pris: <span id="interestTotal">238 kr</span></strong><p class="fine" style="margin:4px 0 0">Endelig pris og levering avklares før et eventuelt kjøp.</p></div>
+<div id="interestAssets" style="margin:18px 0"><h2>Din sparkesykkel</h2><p class="muted">Merke er påkrevd. Modell, farge og bilde er valgfritt. Har du familiepakke, fyller du inn én sparkesykkel per brikke.</p><fieldset class="asset" id="interestAsset1" style="border:0;border-top:1px solid var(--line);padding:15px 0;margin:0;min-width:0" ><legend style="font-weight:750;padding-right:8px">Sparkesykkel 1</legend><div class="two"><div class="field"><label for="interestBrand1">Merke *</label><input id="interestBrand1" required minlength="2" maxlength="80" placeholder="F.eks. Ninebot"></div><div class="field"><label for="interestModel1">Modell (valgfritt)</label><input id="interestModel1" maxlength="80" placeholder="F.eks. Max G2"></div></div><div class="field"><label for="interestBikeColor1">Sparkesykkelens farge (valgfritt)</label><input id="interestBikeColor1" maxlength="60" placeholder="F.eks. svart"></div><div class="field"><label for="interestPhoto1">Bilde (valgfritt)</label><input id="interestPhoto1" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"><small>Velg ett bilde fra mobilen eller PC-en. Bildet komprimeres før sending.</small></div></fieldset><fieldset class="asset" id="interestAsset2" style="border:0;border-top:1px solid var(--line);padding:15px 0;margin:0;min-width:0" hidden disabled><legend style="font-weight:750;padding-right:8px">Sparkesykkel 2</legend><div class="two"><div class="field"><label for="interestBrand2">Merke *</label><input id="interestBrand2" required minlength="2" maxlength="80" placeholder="F.eks. Ninebot"></div><div class="field"><label for="interestModel2">Modell (valgfritt)</label><input id="interestModel2" maxlength="80" placeholder="F.eks. Max G2"></div></div><div class="field"><label for="interestBikeColor2">Sparkesykkelens farge (valgfritt)</label><input id="interestBikeColor2" maxlength="60" placeholder="F.eks. svart"></div><div class="field"><label for="interestPhoto2">Bilde (valgfritt)</label><input id="interestPhoto2" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"><small>Velg ett bilde fra mobilen eller PC-en. Bildet komprimeres før sending.</small></div></fieldset><fieldset class="asset" id="interestAsset3" style="border:0;border-top:1px solid var(--line);padding:15px 0;margin:0;min-width:0" hidden disabled><legend style="font-weight:750;padding-right:8px">Sparkesykkel 3</legend><div class="two"><div class="field"><label for="interestBrand3">Merke *</label><input id="interestBrand3" required minlength="2" maxlength="80" placeholder="F.eks. Ninebot"></div><div class="field"><label for="interestModel3">Modell (valgfritt)</label><input id="interestModel3" maxlength="80" placeholder="F.eks. Max G2"></div></div><div class="field"><label for="interestBikeColor3">Sparkesykkelens farge (valgfritt)</label><input id="interestBikeColor3" maxlength="60" placeholder="F.eks. svart"></div><div class="field"><label for="interestPhoto3">Bilde (valgfritt)</label><input id="interestPhoto3" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"><small>Velg ett bilde fra mobilen eller PC-en. Bildet komprimeres før sending.</small></div></fieldset><p class="fine">Vis bare sparkesykkelen, ikke personer, dokumenter eller andre private opplysninger. Bildet sendes som e-postvedlegg.</p></div><div class="reviewbox"><strong>Veiledende pris: <span id="interestTotal">238 kr</span></strong><p class="fine" style="margin:4px 0 0">Endelig pris og levering avklares før et eventuelt kjøp.</p></div>
 <div class="two">
 <div class="field"><label for="interestName">Navn</label><input id="interestName" autocomplete="name" required minlength="2" maxlength="80" placeholder="Ditt navn"></div>
 <div class="field"><label for="interestEmail">E-postadresse</label><input id="interestEmail" type="email" autocomplete="email" required maxlength="254" placeholder="din@epost.no"></div>
 </div>
 <div style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)" aria-hidden="true"><label for="interestTrap">La stå tomt</label><input id="interestTrap" tabindex="-1" autocomplete="off"></div>
-<p class="fine">Navn, e-postadresse og produktvalg sendes til Dagfinn Erland via e-posttjenesten Resend for å følge opp forespørselen. Ingen konto eller betaling opprettes. Kontakt: <a href="mailto:dagfinn53e@gmail.com">dagfinn53e@gmail.com</a>.</p>
+<p class="fine">Navn, e-postadresse, produktvalg, sparkesykkelopplysninger og eventuelle bilder sendes til Dagfinn Erland via e-posttjenesten Resend for å følge opp forespørselen. Ingen konto eller betaling opprettes. Kontakt: <a href="mailto:dagfinn53e@gmail.com">dagfinn53e@gmail.com</a>.</p>
 <label class="check"><input required type="checkbox" id="interestConfirm"><span>Jeg ønsker å sende en uforpliktende forespørsel og bli kontaktet på e-post.</span></label>
 <div class="actions"><button type="submit" class="btn wide" id="interestSend" disabled>Send forespørsel</button></div>
 <div id="interestFeedback" role="status" aria-live="polite" style="margin-top:15px"></div>
@@ -57,11 +57,32 @@
  let busy=false,locked=false;
  if(new URLSearchParams(location.search).get('pakke')==='familie')form.querySelector('[value="family"]').checked=true;
  function refresh(){
-   const price=form.querySelector('input[name="interestPackage"]:checked').value==='family'?349:199;
+   const family=form.querySelector('input[name="interestPackage"]:checked').value==='family';
+   const price=family?349:199;
+   for(let i=2;i<=3;i++){const group=by('interestAsset'+i);group.hidden=!family;group.disabled=!family;}
    const delivery=by('interestDelivery').value;
    by('interestTotal').textContent=delivery==='unknown'?price+' kr + eventuell frakt':(price+(delivery==='post'?39:0))+' kr';
  }
  form.addEventListener('change',refresh);refresh();btn.disabled=false;
+ async function photo(file){
+   if(!file)return '';
+   if(file.size>15*1024*1024)throw Error('Bildet er for stort. Velg et bilde under 15 MB.');
+   let decoded; const url=URL.createObjectURL(file);
+   try{
+     decoded=new Image();decoded.src=url;await decoded.decode();
+     if(!decoded.naturalWidth||!decoded.naturalHeight||decoded.naturalWidth*decoded.naturalHeight>50000000)throw Error();
+     const canvas=document.createElement('canvas');const scale=Math.min(1,1000/Math.max(decoded.naturalWidth,decoded.naturalHeight));
+     canvas.width=Math.max(1,Math.round(decoded.naturalWidth*scale));canvas.height=Math.max(1,Math.round(decoded.naturalHeight*scale));
+     const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(decoded,0,0,canvas.width,canvas.height);
+     for(const quality of [.8,.65,.5,.35]){
+       const data=canvas.toDataURL('image/jpeg',quality);
+       const base64=data.slice(data.indexOf(',')+1);
+       if(data.startsWith('data:image/jpeg;base64,')&&base64.length<=320000)return base64;
+     }
+     throw Error();
+   }catch{throw Error('Bildet kan ikke komprimeres. Prøv et mindre JPEG- eller PNG-bilde, eller send uten bilde.');}
+   finally{URL.revokeObjectURL(url);}
+ }
  function info(message,success=false){feedback.className=success?'success':'alert';feedback.textContent=message;}
  form.addEventListener('submit',async e=>{
    e.preventDefault();if(busy||locked||!form.reportValidity())return;
@@ -69,8 +90,16 @@
    if(name.length<2||!email){info('Kontroller navn og e-post.');return;}
    if(!crypto.randomUUID){info('Åpne siden på mindyreide.no for å sende forespørselen.');return;}
    const payload={id:crypto.randomUUID(),pakke:form.querySelector('input[name="interestPackage"]:checked').value,farge:by('interestColor').value,levering:by('interestDelivery').value,navn:name,epost:email,honeypot:by('interestTrap').value,bekreft:by('interestConfirm').checked};
-   busy=true;btn.disabled=true;btn.textContent='Sender …';feedback.textContent='';
+   busy=true;btn.disabled=true;btn.textContent='Klargjør …';feedback.textContent='';
+   const count=payload.pakke==='family'?3:1;
+   const drafts=Array.from({length:count},(_,i)=>({merke:by('interestBrand'+(i+1)).value.trim(),modell:by('interestModel'+(i+1)).value.trim(),farge:by('interestBikeColor'+(i+1)).value.trim(),file:by('interestPhoto'+(i+1)).files[0]}));
+   const controls=[...form.querySelectorAll('input,select')].filter(el=>!el.disabled);
+   controls.forEach(el=>el.disabled=true);
+   let sent=false;
    try{
+     payload.sparkesykler=[];
+     for(const a of drafts)payload.sparkesykler.push({merke:a.merke,modell:a.modell,farge:a.farge,bilde:await photo(a.file)});
+     btn.textContent='Sender …';sent=true;
      const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',apikey:publicKey},body:JSON.stringify(payload),signal:AbortSignal.timeout(25000)});
      const result=await response.json().catch(()=>null);
      if(response.ok&&result?.ok===true){
@@ -82,9 +111,10 @@
      }else{
        locked=true;info('Sendingen kunne ikke bekreftes. Kontakt dagfinn53e@gmail.com før du eventuelt prøver på nytt.');
      }
-   }catch{
-     locked=true;info('Sendingen kunne ikke bekreftes. Kontakt dagfinn53e@gmail.com før du eventuelt prøver på nytt.');
-   }finally{busy=false;btn.disabled=locked;if(!locked)btn.textContent='Send forespørsel';else if(btn.textContent==='Sender …')btn.textContent='Sending ikke bekreftet';}
+   }catch(err){
+     if(!sent){info(err?.message||'Kontroller bildet.');}
+     else{locked=true;info('Sendingen kunne ikke bekreftes. Kontakt dagfinn53e@gmail.com før du eventuelt prøver på nytt.');}
+   }finally{busy=false;if(!locked)controls.forEach(el=>el.disabled=false);btn.disabled=locked;if(!locked)btn.textContent='Send forespørsel';else if(btn.textContent==='Sender …')btn.textContent='Sending ikke bekreftet';}
  });
 })();
 </script>
