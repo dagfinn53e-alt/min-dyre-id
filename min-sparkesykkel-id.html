@@ -19,7 +19,6 @@ label{display:block;font-weight:700;margin-top:16px}input{width:100%;font:inheri
 <p>Opplysningene lagres i det private eiendelspasset og blir tilgjengelige for eieren. Eierens kontaktopplysninger vises ikke her.</p>
 <label class="consent"><input id="realConfirm" type="checkbox" required><span>Jeg har funnet denne sparkesykkelen og ønsker å dele opplysningene med eieren.</span></label>
 <button id="realSend" type="submit" disabled>Send funnmelding til eier</button></form><div id="realResult" class="message" role="status" aria-live="polite"></div></section>
-<section id="ownerLink" class="panel" hidden><h2>Er dette din sparkesykkel?</h2><p><a href="ms-eier.html">Åpne ditt private eiendelspass</a></p></section>
 <footer>Min Sparkesykkel-ID · Ingen personlig eierinformasjon vises</footer></main>
 <script type="module">
 const $=id=>document.getElementById(id);
@@ -27,7 +26,7 @@ const URL_PROJECT='https://kxudiviidwwwclbzgdyx.supabase.co', PUBLIC_KEY='sb_pub
 const kode=(new URLSearchParams(location.search).get('id')||'').trim().toUpperCase();
 const autoSupported=['MS-000001','MS-000002'].includes(kode);
 let sb, busy=false, aktiv=false, autoUsed=false,realEnabled=false,realUsed=false;
-function showError(t){aktiv=false;realEnabled=false;$('testNote').hidden=true;$('realReport').hidden=true;$('ownerLink').hidden=true;$('loading').hidden=false;$('passport').hidden=true;$('report').hidden=true;$('autoReport').hidden=true;$('loadText').textContent=t;$('retry').hidden=false}
+function showError(t){aktiv=false;realEnabled=false;$('testNote').hidden=true;$('realReport').hidden=true;$('loading').hidden=false;$('passport').hidden=true;$('report').hidden=true;$('autoReport').hidden=true;$('loadText').textContent=t;$('retry').hidden=false}
 async function load(){
  if(busy)return;busy=true;$('realSend').disabled=true;$('retry').disabled=true;$('refresh').disabled=true;$('send').disabled=true;$('autoSend').disabled=true;
  try{
@@ -42,7 +41,7 @@ async function load(){
   $('reportHint').textContent=aktiv?'Funnmeldingen lagres i testregisteret.':'Testbrikken må aktiveres fra administrasjonssiden først.';
   $('loading').hidden=true;$('passport').hidden=false;$('testNote').hidden=!autoSupported;$('report').hidden=!autoSupported;$('autoReport').hidden=!(aktiv&&autoSupported);
   realEnabled=!autoSupported&&aktiv&&data.funn_apen===true;
-  $('realReport').hidden=autoSupported;$('ownerLink').hidden=autoSupported;
+  $('realReport').hidden=autoSupported;
   $('realHint').textContent=realEnabled?'Send en melding til den registrerte eieren. Du trenger ikke logge inn.':'Funnvarsling er ikke åpnet for denne brikken ennå.';
   $('realForm').hidden=!realEnabled||realUsed;
  }catch(e){aktiv=false;showError('Kunne ikke hente ID. Kontroller internettforbindelsen og prøv igjen.')}
