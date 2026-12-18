@@ -2,22 +2,24 @@
 <html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Min Elsykkel-ID – Skannetest</title>
 <style>
 :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#183b37;background:#f2f6f4;color-scheme:light}*{box-sizing:border-box}body{margin:0}header{background:#143937;color:white;padding:20px max(20px,calc((100vw - 670px)/2));display:flex;align-items:center;gap:13px}header b{font-size:19px}header small{display:block;color:#c2d8d1}.logo{width:45px;height:45px;border:1px solid #8cb8a9;border-radius:13px;display:grid;place-items:center;font-weight:800}main{max-width:670px;padding:24px 16px 38px;margin:auto}h1{font-size:clamp(26px,5vw,36px);line-height:1.15;letter-spacing:-.035em;margin:0 0 10px}h2{font-size:21px;margin:0 0 8px}p{line-height:1.55;margin:8px 0;color:#536b66}.panel{background:white;border:1px solid #d7e4de;border-radius:18px;padding:23px;margin:17px 0;box-shadow:0 4px 18px #183b3707}.note{background:#fff5dc;color:#6a4a1b;border:1px solid #e9dcbb;border-radius:12px;padding:13px 15px;margin:16px 0}.note p{color:inherit;margin:3px 0}.status{display:inline-block;padding:6px 12px;border-radius:99px;background:#e3f0e7;color:#205a3e;font-weight:750}.status.waiting{background:#fff1d0;color:#805913}.status.alert{background:#fae7e7;color:#8d3131}.details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:19px 0 5px}.details div{border-top:1px solid #e0eae5;padding-top:10px;overflow-wrap:anywhere}.details small{display:block;color:#62756f;margin-bottom:3px}button{font:inherit;font-weight:700;padding:13px 18px;min-height:49px;color:white;background:#17654f;border:0;border-radius:10px;cursor:pointer;width:100%;margin-top:12px}button:disabled{opacity:.5;cursor:not-allowed}button.secondary{background:white;color:#17654f;border:1px solid #d7e4de}button:focus-visible{outline:3px solid #61ae97;outline-offset:3px}.message{padding:13px;border-radius:10px;background:#e3f0e7;line-height:1.5;margin-top:14px}.error{background:#fae7e7;color:#8d3131}.message:empty{display:none}footer{text-align:center;color:#62756f;font-size:13px;margin-top:26px}[hidden]{display:none!important}@media(max-width:450px){.panel{padding:19px}.details{gap:9px}}
+label{display:block;font-weight:700;margin-top:16px}input{width:100%;font:inherit;font-size:18px;letter-spacing:.12em;padding:12px;border:1px solid #cbd9d5;border-radius:9px;margin-top:5px;text-transform:uppercase}input:focus{outline:3px solid #61ae97;outline-offset:2px}
 </style></head>
 <body><header><div class="logo" aria-hidden="true">ES</div><div><b>Min Elsykkel-ID</b><small>Digitalt eiendelspass</small></div></header>
 <main>
-<div class="note"><strong>Skannetest – ikke i ordinær drift</strong><p>Dette er en test av én brikke. Ingen ekte e-post eller SMS sendes.</p></div>
+<div class="note"><strong>Skannetest – ikke i ordinær drift</strong><p>Dette er en test av én brikke. Vanlig simulert funnmelding sender ikke varsler. Den avgrensede automatiske prøven krever en privat engangskode.</p></div>
 <section class="panel" id="loading"><h1>Kontrollerer ID</h1><p id="loadText" role="status" aria-live="polite">Henter opplysninger …</p><button id="retry" type="button" class="secondary" hidden>Prøv igjen</button></section>
 <section class="panel" id="passport" hidden><div id="state" class="status"></div><h1 id="code" style="margin-top:16px"></h1><p id="asset"></p><div class="details"><div><small>Merke</small><strong id="brand"></strong></div><div><small>Modell</small><strong id="model"></strong></div><div><small>Farge</small><strong id="color"></strong></div><div><small>Brikkestatus</small><strong id="active"></strong></div></div><button id="refresh" class="secondary" type="button">Oppdater status</button></section>
 <section class="panel" id="report" hidden><h2>Har du funnet elsykkelen?</h2><p>Trykk for å lagre en simulert funnmelding med fiktive opplysninger. Ingen personopplysninger blir etterspurt, og eieren varsles ikke.</p><button id="send" type="button">Send testfunnmelding</button><p id="reportHint"></p><div id="result" role="status" aria-live="polite" class="message"></div></section>
-<footer>Min Elsykkel-ID · Test 0.1 · Ingen personlig eierinformasjon vises</footer></main>
+<section class="panel" id="autoReport" hidden><h2>Automatisk funnvarsling</h2><p>Kontrollert prøve kun for administratorens testmottakere. Her sendes én ekte test-SMS og én ekte test-e-post. Bruk den private engangskoden fra administrasjonspanelet.</p><form id="autoForm"><label for="autoCode">Engangskode</label><input id="autoCode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" pattern="[0-9A-Fa-f]{12}" required placeholder="12 tegn"><button id="autoSend" type="submit" disabled>Send automatisk testfunn</button></form><div class="message" id="autoResult" role="status" aria-live="polite"></div><p>Ingen ordinær funnvarsling er åpnet ennå.</p></section>
+<footer>Min Elsykkel-ID · Test 0.2 · Ingen personlig eierinformasjon vises</footer></main>
 <script type="module">
 const $=id=>document.getElementById(id);
 const URL_PROJECT='https://kxudiviidwwwclbzgdyx.supabase.co', PUBLIC_KEY='sb_publishable_EaSgrgWqXKnaRRRkKparWA_ZmmRG8QH';
 const kode=(new URLSearchParams(location.search).get('id')||'').trim().toUpperCase();
-let sb, busy=false, aktiv=false;
-function showError(t){$('loading').hidden=false;$('passport').hidden=true;$('report').hidden=true;$('loadText').textContent=t;$('retry').hidden=false}
+let sb, busy=false, aktiv=false, autoUsed=false;
+function showError(t){$('loading').hidden=false;$('passport').hidden=true;$('report').hidden=true;$('autoReport').hidden=true;$('loadText').textContent=t;$('retry').hidden=false}
 async function load(){
- if(busy)return;busy=true;$('retry').disabled=true;$('refresh').disabled=true;$('send').disabled=true;
+ if(busy)return;busy=true;$('retry').disabled=true;$('refresh').disabled=true;$('send').disabled=true;$('autoSend').disabled=true;
  try{
   if(kode!=='ES-000002'){showError('Denne ID-en er ikke tilgjengelig for skannetest.');$('retry').hidden=true;return}
   if(!sb){const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');sb=createClient(URL_PROJECT,PUBLIC_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}})}
@@ -28,15 +30,36 @@ async function load(){
   $('active').textContent=aktiv?'Aktivert i testmodus':'Venter på aktivering';
   const state=$('state');state.textContent=!aktiv?'Registrert testbrikke':({normal:'Normal',savnet:'Savnet',stjalet:'Stjålet'}[data.status]||'Ukjent status');state.className='status'+(!aktiv?' waiting':data.status==='normal'?'':' alert');
   $('reportHint').textContent=aktiv?'Funnmeldingen lagres i testregisteret.':'Testbrikken må aktiveres fra administrasjonssiden først.';
-  $('loading').hidden=true;$('passport').hidden=false;$('report').hidden=false;
+  $('loading').hidden=true;$('passport').hidden=false;$('report').hidden=false;$('autoReport').hidden=!(aktiv&&kode==='ES-000002');
  }catch(e){aktiv=false;showError('Kunne ikke hente ID fra testregisteret. Kontroller internett og at SQL-trinnet er installert.')}
- finally{busy=false;$('retry').disabled=false;$('refresh').disabled=false;$('send').disabled=!aktiv}
+ finally{busy=false;$('retry').disabled=false;$('refresh').disabled=false;$('send').disabled=!aktiv;$('autoSend').disabled=!aktiv||autoUsed||kode!=='ES-000002'}
 }
 $('retry').addEventListener('click',load);$('refresh').addEventListener('click',load);
 $('send').addEventListener('click',async()=>{
- if(!aktiv||busy)return;busy=true;$('send').disabled=true;$('refresh').disabled=true;const out=$('result');out.classList.remove('error');out.textContent='Lagrer testmelding …';
+ if(!aktiv||busy)return;busy=true;$('send').disabled=true;$('refresh').disabled=true;$('autoSend').disabled=true;const out=$('result');out.classList.remove('error');out.textContent='Lagrer testmelding …';
  try{const {data,error}=await sb.rpc('min_elsykkel_id_test_funn',{p_kode:kode});if(error)throw error;if(data?.lagret!==true||data?.er_test!==true||data?.varslet!==false)throw new Error('Uventet svar fra testregisteret.');out.textContent='Testfunnmelding '+data.melding_id+' er lagret. Ingen SMS eller e-post er sendt.'}
  catch(e){out.classList.add('error');out.textContent='Testmeldingen kunne ikke bekreftes: '+(e.message||'Ukjent feil.')}
- finally{busy=false;$('send').disabled=!aktiv;$('refresh').disabled=false}
-});load();
+ finally{busy=false;$('send').disabled=!aktiv;$('refresh').disabled=false;$('autoSend').disabled=!aktiv||autoUsed||kode!=='ES-000002'}
+});
+$('autoForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy||!aktiv||autoUsed||kode!=='ES-000002')return;
+ const testkode=$('autoCode').value.trim().toUpperCase(),out=$('autoResult');
+ if(!/^[0-9A-F]{12}$/.test(testkode)){out.classList.add('error');out.textContent='Skriv inn den 12 tegn lange engangskoden.';return}
+ if(!confirm('Sende én ekte test-SMS og én ekte test-e-post til de faste testmottakerne?'))return;
+ busy=true;$('autoSend').disabled=true;$('send').disabled=true;$('refresh').disabled=true;$('autoCode').disabled=true;out.classList.remove('error');out.textContent='Lagrer testfunn og sender varsler …';
+ try{
+  const resp=await fetch(URL_PROJECT+'/functions/v1/min-elsykkel-id-funntest',{
+   method:'POST',headers:{'Content-Type':'application/json',apikey:PUBLIC_KEY},
+   body:JSON.stringify({kode,testkode,bekreft:true}),signal:AbortSignal.timeout(45000)
+  });
+  let data={};try{data=await resp.json()}catch{}
+  if(!resp.ok||data?.lagret!==true||data?.er_test!==true)throw new Error(typeof data?.melding==='string'?data.melding:'Uventet svar (HTTP '+resp.status+'). Kontroller oppsett før nytt forsøk.');
+  autoUsed=true;$('autoCode').value='';
+  const status=x=>({akseptert:'Akseptert av leverandør',avvist:'Avvist',ukjent:'Uavklart'}[x]||'Uavklart');
+  out.textContent=data.melding+' SMS: '+status(data.sms)+'. E-post: '+status(data.epost)+'.';
+  out.classList.toggle('error',data.sms!=='akseptert'||data.epost!=='akseptert');
+ }catch(e){out.classList.add('error');out.textContent='Kontroller om testvarslene kom frem før du prøver igjen. '+(e.message||'Ukjent feil.')}
+ finally{busy=false;$('send').disabled=!aktiv;$('refresh').disabled=false;$('autoCode').disabled=autoUsed;$('autoSend').disabled=!aktiv||autoUsed}
+});
+load();
 </script></body></html>
