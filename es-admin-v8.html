@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Min Elsykkel-ID – Administrasjon</title>
+<style>
+:root{--ink:#173632;--muted:#526761;--green:#17644f;--mint:#e9f3ec;--line:#dce5e0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f5;color:var(--ink);font:16px/1.55 system-ui,sans-serif}a{color:var(--green)}[hidden]{display:none!important}button,input,select{font:inherit}#pilot-form label{display:block;margin-top:10px;font-weight:600}#pilot-form input:not([type=checkbox]),#pilot-form select{display:block;width:100%;max-width:360px;padding:10px;border:1px solid var(--line);border-radius:8px}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.wrap{max-width:1120px;width:calc(100% - 34px);margin:auto}.header{background:#133d35;color:white;padding:17px 0}.header .wrap,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.13rem}.logo{display:grid;place-items:center;width:42px;height:42px;border:1px solid #96b8aa;border-radius:13px}.header a{color:white}.nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.main{padding:32px 0}h1{font-size:clamp(2rem,4vw,2.8rem);line-height:1.1;letter-spacing:-.04em;margin:0 0 10px}h2,h3,p{margin:0 0 12px}p{color:var(--muted)}h2{font-size:1.35rem}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0}.note{background:#fff2d3;color:#73521f;border:1px solid #e9d3a4;border-radius:12px;padding:13px 15px;margin:16px 0}.btn{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;min-height:44px;border:1px solid var(--green);background:var(--green);color:white;border-radius:10px;padding:10px 16px;font-weight:700}.btn.light{background:white;color:var(--green);border-color:var(--line)}.btn:focus-visible,a:focus-visible{outline:3px solid #d49e39;outline-offset:3px}.actions{display:flex;gap:9px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stats .card{margin:0}.stats small{display:block;color:var(--muted)}.stats strong{font-size:1.9rem}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.tabs button{border:1px solid var(--line);border-radius:11px;background:white;color:var(--green);font-weight:750;padding:11px 15px}.tabs button[aria-selected=true]{background:var(--green);color:white;border-color:var(--green)}.msg{border:1px solid var(--line);padding:12px 15px;background:var(--mint);border-radius:11px;margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}.msg.error{background:#ffede7;color:#902f27;border-color:#e9b1a9}.item{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}.item summary{padding:16px;background:#fbfdfb;cursor:pointer;font-weight:750;overflow-wrap:anywhere}.body{padding:16px;border-top:1px solid var(--line)}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fact{padding:10px 12px;background:#f5f8f5;border-radius:10px;overflow-wrap:anywhere}.fact small{display:block;color:var(--muted)}.tag{border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}.code{font-size:1.2rem;font-weight:850;letter-spacing:.03em}.badge{font-size:.8rem;padding:5px 10px;border-radius:99px;color:var(--green);background:var(--mint);font-weight:800}.addr{overflow-wrap:anywhere;background:#f3f7f3;padding:10px;border-radius:8px;color:var(--muted);font-size:.9rem}.stage{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.stage div{padding:8px;background:#f7f9f7;border:1px solid var(--line);border-radius:8px;font-size:.85rem}.stage div.done{background:#d7f1df;color:#15522e}.photo{display:block;width:min(100%,440px);max-height:340px;object-fit:contain;border-radius:12px;margin:12px 0}.fine{font-size:.89rem;color:var(--muted)}footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted)}
+@media(max-width:620px){.wrap{width:calc(100% - 26px)}.stats{grid-template-columns:1fr;gap:8px}.stats .card{padding:12px}.card{padding:17px}.facts{grid-template-columns:1fr}.header .wrap{align-items:flex-start}.tabs button{flex:1}.actions .btn{flex:1}.main{padding-top:22px}}
+</style></head><body>
+<header class="header"><div class="wrap"><div class="brand"><span class="logo">ES</span><span>Min Elsykkel-ID<br><small style="font-weight:500;color:#c4ded2">Administrasjon · versjon 8</small></span></div><nav class="nav"><a href="https://mindyreide.no/min-elsykkel-id-forside.html">Elsykkel-forside</a><a href="https://mindyreide.no/ms-kundeadmin.html">Sparkesykkel-ID</a><a href="https://mindyreide.no/">Min ID-forsiden</a><button class="btn light" id="logout" hidden>Logg ut</button></nav></div></header>
+<main class="wrap main"><h1>Bestillinger og brikker</h1><p>Elsykkel-ID har eget register, men bruker samme administratorinnlogging som sparkesykkel.</p>
+<div class="note"><strong>Kun test – ikke klar for utsendelse.</strong> Skannetest er begrenset til ES-000002 og én egen pilotbrikke. Bestilling for kunder er fortsatt sperret. SMS og e-post kan testes manuelt, eller automatisk med en engangskode, mot de faste testmottakerne fra sparkesykkel.</div>
+<div id="message" class="msg" role="status">Kontrollerer innlogging …</div>
+<section id="login" hidden class="card"><h2>Logg inn som administrator</h2><p>Bruk den vanlige administrasjonssiden for sparkesykkel. Når du er logget inn med e-postlenken, gå tilbake hit og trykk «Kontroller innlogging».</p><div class="actions"><a class="btn" href="https://mindyreide.no/ms-kundeadmin.html" target="_blank" rel="noopener">Åpne kjent administrasjon</a><button class="btn light" id="check">Kontroller innlogging</button></div></section>
+<section id="admin" hidden><div class="row"><div><h2>Elsykkel-oversikt</h2><p id="account" class="fine"></p></div><div class="actions"><button class="btn light" id="refresh">Oppdater</button><button class="btn" id="create">Ny testbestilling</button></div></div>
+<div class="stats"><div class="card"><small>Testbestillinger</small><strong id="count-test">–</strong></div><div class="card"><small>Brikker i test</small><strong id="count-tags">–</strong></div><div class="card"><small>Nye forespørsler (inkl. test)</small><strong id="count-inbox">–</strong></div></div>
+<div class="tabs" role="tablist" aria-label="Bestillingstyper"><button role="tab" id="tab-test" aria-controls="panel-test" aria-selected="true">Testordrer</button><button role="tab" id="tab-inbox" aria-controls="panel-inbox" aria-selected="false">Forespørsler</button><button role="tab" id="tab-orders" aria-controls="panel-orders" aria-selected="false">Kundeordrer</button></div>
+<div id="panel-test" class="card" role="tabpanel" aria-labelledby="tab-test"><h2>Testordrer</h2><p class="fine">Bruk ES-000002 til skannetest og klargjøring. Andre brikker skal vente.</p><div id="test-list"></div></div>
+<div id="panel-inbox" class="card" role="tabpanel" aria-labelledby="tab-inbox" hidden><h2>Bestillingsforespørsler</h2><p class="fine">Testforespørsler kan behandles som testordrer med egen ES-ID. Ekte kundeordrer og utsendelser er ikke åpnet.</p><div id="inbox-list"></div></div>
+<div id="panel-orders" class="card" role="tabpanel" aria-labelledby="tab-orders" hidden><h2>Kundeordrer</h2><p class="fine">Opprett én gratis pilotordre for deg selv. Bruk egen mobil og innlogget e-post. Ingen ordinær kundeordre, betaling eller utsendelse.</p><form id="pilot-form" class="card" style="margin-bottom:16px"><h3>Ny pilotordre – 0 kr</h3><p class="fine">Fiktiv elsykkel, din egen kontaktinformasjon. Én løs NFC-brikke.</p><label for="pilot-name">Ditt navn</label><input id="pilot-name" required maxlength="100" autocomplete="name"><label for="pilot-phone">Ditt mobilnummer</label><input id="pilot-phone" type="tel" required autocomplete="tel" placeholder="8 sifre"><label for="pilot-color">Brikkefarge</label><select id="pilot-color"><option>Hvit</option><option>Svart</option></select><p><label><input id="pilot-agree" type="checkbox" required> Jeg tester bare med mine egne opplysninger. Ingen betaling eller utsendelse.</label></p><button type="submit" class="btn">Opprett pilotordre</button></form><div id="orders-list"></div></div></section></main>
+<footer><div class="wrap">Min Elsykkel-ID · Privat administrasjon · Testfase</div></footer>
+<script type="module">
+const URL_PROJECT='https://kxudiviidwwwclbzgdyx.supabase.co',PUBLIC_KEY='sb_publishable_EaSgrgWqXKnaRRRkKparWA_ZmmRG8QH';
+const $=id=>document.getElementById(id);let sb=null,busy=false,session=null,tests=[],requests=[],orders=[];
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);if(cls)e.className=cls;return e}
+function msg(t,err=false){$('message').textContent=t;$('message').className='msg'+(err?' error':'')}
+function button(t,fn,cls='btn light'){const b=el('button',t,cls);b.type='button';b.addEventListener('click',fn);return b}
+function lock(v){busy=v;document.querySelectorAll('#admin button,#check,#logout').forEach(b=>{if(!b.hasAttribute('data-permanent-disabled'))b.disabled=v})}
+function clear(){session=null;tests=[];requests=[];orders=[];$('admin').hidden=true;$('logout').hidden=true;$('login').hidden=false;$('account').textContent='';for(const id of ['test-list','inbox-list','orders-list'])$(id).replaceChildren();for(const id of ['count-test','count-tags','count-inbox'])$(id).textContent='–'}
+function tab(t){for(const k of ['test','inbox','orders']){$('tab-'+k).setAttribute('aria-selected',String(k===t));$('panel-'+k).hidden=k!==t}}
+for(const k of ['test','inbox','orders'])$('tab-'+k).addEventListener('click',()=>tab(k));
+function fmt(d){if(!d)return 'Ikke bekreftet';const x=new Date(d);return Number.isNaN(x.getTime())?'Ukjent dato':x.toLocaleString('nb-NO')}
+function money(n){return Number.isFinite(Number(n))?(Number(n)/100).toLocaleString('nb-NO',{style:'currency',currency:'NOK',maximumFractionDigits:0}):'–'}
+function fact(root,title,value){const f=el('div',undefined,'fact');f.append(el('small',title),el('strong',value??'–'));root.append(f)}
+function detail(title){const d=el('details',undefined,'item');const s=el('summary',title);const b=el('div',undefined,'body');d.append(s,b);return{d,b}}
+async function rpc(name,args={}){const{data,error}=await sb.rpc('min_elsykkel_id_'+name,args);if(error)throw error;return data}
+function err(e){return String(e?.message??e).slice(0,350)}
+async function load(){const [t,i,o]=await Promise.all([rpc('admin_bestillinger'),rpc('admin_foresporsler'),rpc('admin_kundebestillinger')]);if(!Array.isArray(t)||!Array.isArray(i)||!Array.isArray(o))throw new Error('Uventet svar fra registeret.');tests=t;requests=i;orders=o;render()}
+function renderOrders(root,list,isTest){root.replaceChildren();if(!list.length){root.append(el('p',isTest?'Ingen testbestillinger.':'Ingen kundeordrer.'));return}
+for(const o of list){const {d,b}=detail((o.pilot?'PILOT · ':'')+(o.ordrenummer||'Ukjent ordre')+' · '+(o.navn||'')+' · '+(o.status||''));d.dataset.order=String(o.ordrenummer||'');const facts=el('div',undefined,'facts');fact(facts,'Opprettet',fmt(o.opprettet));fact(facts,'Pakke',o.pakke+' · '+o.antall+' brikke(r)');fact(facts,'Totalsum',money(o.totalbelop_ore));fact(facts,'Levering',o.leveringsmate);b.append(facts);if(!isTest){const c=el('div',undefined,'facts');fact(c,'E-post',o.epost);fact(c,'Telefon',o.telefon);fact(c,'Adresse',[o.adresse,o.postnummer,o.poststed].filter(Boolean).join(' '));b.append(c)}
+for(const tag of o.brikker||[]){const box=el('article',undefined,'tag');const head=el('div',undefined,'row');head.append(el('div',tag.kode,'code'),el('span',isTest?'Testbrikke':o.pilot?'Pilotbrikke':'Kundebrikke','badge'));box.append(head,el('p',[tag.merke,tag.modell,tag.farge].filter(Boolean).join(' · ')),el('p','Rammenummer: '+tag.serienummer,'fine'),el('div','Planlagt NFC-adresse: https://mindyreide.no/min-elsykkel-id.html?id='+tag.kode,'addr'),el('p',(tag.kode==='ES-000002'&&isTest)||o.pilot?'Kontroller skannesiden før du programmerer.':'Vent med fysisk programmering. Denne ID-en er ikke åpnet for skannetest.','fine'));const stage=el('div',undefined,'stage');for(const [name,date] of [['NFC programmert',tag.programmert_at],['Aktivert',tag.aktivert_at],['SMS mottatt',tag.sms_testet_at],['E-post mottatt',tag.epost_testet_at],['Godkjent',tag.godkjent_at]])stage.append(el('div',(date?'✓ ':'')+name+(date?'':' – venter'),date?'done':''));box.append(stage);const bar=el('div',undefined,'actions');bar.append(button('Kopier ID',async()=>{try{await navigator.clipboard.writeText(tag.kode);msg('ID kopiert: '+tag.kode)}catch{msg('ID: '+tag.kode)}}));
+if(isTest&&tag.kode==='ES-000002'){
+ const url='https://mindyreide.no/min-elsykkel-id.html?id='+tag.kode;
+ const a=el('a','Åpne skannetesten','btn light');a.href=url;a.target='_blank';a.rel='noopener';
+ bar.append(a,button('Kopier NFC-adresse',async()=>{try{await navigator.clipboard.writeText(url);msg('NFC-adresse kopiert: '+url)}catch{msg('NFC-adresse: '+url)}}));
+ const prog=button(tag.programmert_at?'✓ Programmert':'Bekreft NFC programmert',()=>step(tag.kode,o.ordrenummer,'programmer'),'btn');
+ const act=button(tag.aktivert_at?'✓ Aktivert':'Aktiver i testmodus',()=>step(tag.kode,o.ordrenummer,'aktiver'),'btn');
+ if(tag.programmert_at){prog.disabled=true;prog.setAttribute('data-permanent-disabled','')}
+ if(!tag.programmert_at||tag.aktivert_at){act.disabled=true;act.setAttribute('data-permanent-disabled','')}
+ bar.append(prog,act);
+ if(tag.aktivert_at){
+   for(const [channel,label,received] of [['sms','SMS',tag.sms_testet_at],['epost','e-post',tag.epost_testet_at]]){
+     const send=button('Send test-'+label,()=>sendNotice(tag.kode,channel),'btn light');
+     const receive=button(received?'✓ '+label+' mottatt':'Bekreft '+label+' mottatt',()=>step(tag.kode,o.ordrenummer,channel==='sms'?'bekreft_sms':'bekreft_epost'),'btn');
+     if(received){send.disabled=true;send.setAttribute('data-permanent-disabled','');receive.disabled=true;receive.setAttribute('data-permanent-disabled','')}
+     bar.append(send,receive);
+   }
+   const approve=button(tag.godkjent_at?'✓ Godkjent':'Godkjenn testbrikke',()=>step(tag.kode,o.ordrenummer,'godkjenn'),'btn');
+   if(!tag.sms_testet_at||!tag.epost_testet_at||tag.godkjent_at){approve.disabled=true;approve.setAttribute('data-permanent-disabled','')}
+   bar.append(approve);
+   if(tag.godkjent_at){
+     const codePanel=el('div',undefined,'result');codePanel.hidden=true;codePanel.style.marginTop='12px';
+     bar.append(button('Klargjør automatisk funntest',async()=>{
+       if(busy||!session)return;lock(true);
+       try{
+         const r=await rpc('admin_klargjor_funntest');
+         if(!r||r.kode!==tag.kode||!(/^[0-9A-F]{12}$/).test(r.testkode))throw new Error('Uventet svar.');
+         codePanel.replaceChildren(el('p','Engangskode (gyldig til '+fmt(r.utlop)+')'),el('p',r.testkode,'code'),button('Kopier engangskode',async()=>{try{await navigator.clipboard.writeText(r.testkode);msg('Engangskoden er kopiert.')}catch{msg('Les koden i feltet.')}}));
+         const a=el('a','Åpne skannesiden','btn light');a.href='https://mindyreide.no/min-elsykkel-id.html?id=ES-000002&v=2';a.target='_blank';a.rel='noopener';codePanel.append(a);codePanel.hidden=false;
+         msg('Engangskoden er klar. Ingen varsel er sendt ennå. Skann brikken og skriv inn koden.');
+       }catch(e){msg('Kunne ikke klargjøre prøven: '+err(e),true)}
+       finally{lock(false)}
+     },'btn'));
+     box.append(codePanel);
+   }
+
+ }
+
+ box.append(el('p','1. Åpne skannetesten. 2. Programmer den fysiske brikken og kontroller riktig ID. 3. Bekreft programmering, og aktiver i testmodus. Etter aktivering kan du sende egne testvarsler og bekrefte faktisk mottak.','fine'));
+}
+if(!isTest&&o.pilot===true){
+ const url='https://mindyreide.no/min-elsykkel-id.html?id='+tag.kode;
+ const a=el('a','Åpne pilot-skann','btn light');a.href=url+'&v=4';a.target='_blank';a.rel='noopener';
+ bar.append(a,button('Kopier NFC-adresse',async()=>{try{await navigator.clipboard.writeText(url);msg('NFC-adresse kopiert: '+url)}catch{msg('NFC-adresse: '+url)}}));
+ const p=button(tag.programmert_at?'✓ Programmert':'Bekreft programmert',()=>pilotStep(tag.kode,o.ordrenummer,'programmer'),'btn');
+ const a2=button(tag.aktivert_at?'✓ Aktivert':'Aktiver pilotbrikke',()=>pilotStep(tag.kode,o.ordrenummer,'aktiver'),'btn');
+ if(tag.programmert_at){p.disabled=true;p.setAttribute('data-permanent-disabled','')}
+ if(!tag.programmert_at||tag.aktivert_at){a2.disabled=true;a2.setAttribute('data-permanent-disabled','')}
+ bar.append(p,a2);
+ box.append(el('p','Pilot: ingen betaling, utsendelse eller ordinær funnvarsling.','fine'));
+ if(tag.aktivert_at&&tag.kode==='ES-000004'){
+  const panel=el('div',undefined,'result');panel.hidden=true;
+  if(!tag.godkjent_at){
+   bar.append(button('Klargjør pilotens funnvarsling',async()=>{
+    if(busy||!session)return;lock(true);
+    try{const r=await rpc('admin_klargjor_pilotfunn');if(r?.kode!=='ES-000004'||!/^[0-9A-F]{12}$/.test(r.testkode))throw Error('Uventet svar.');
+     panel.replaceChildren(el('p','Engangskode (gyldig til '+fmt(r.utlop)+')'),el('p',r.testkode,'code'),button('Kopier engangskode',async()=>{try{await navigator.clipboard.writeText(r.testkode);msg('Engangskoden kopiert.')}catch{msg('Les koden i feltet.')}}));panel.hidden=false;msg('Skann ES-000004 og skriv inn engangskoden. Ingen varsling sendt ennå.');
+    }catch(e){msg('Kunne ikke klargjøre: '+err(e),true)}finally{lock(false)}
+   },'btn'));
+   bar.append(button('Bekreft mottatt SMS og e-post',async()=>{
+    if(busy||!session||!confirm('Har du faktisk mottatt begge testvarslene for ES-000004?'))return;lock(true);
+    try{const r=await rpc('admin_bekreft_pilotfunn');await load();tab('orders');const opened=[...$('orders-list').querySelectorAll('details')].find(d=>d.dataset.order===o.ordrenummer);if(opened)opened.open=true;msg('✓ Pilotens mottak er bekreftet. Ingen betaling eller utsendelse.')}
+    catch(e){msg('Kunne ikke bekrefte: '+err(e),true)}finally{lock(false)}
+   },'btn light'));
+  }else bar.append(el('span','✓ Pilot godkjent','badge'));
+  box.append(panel);
+ }
+}
+box.append(bar);b.append(box)}
+root.append(d)}}
+async function pilotStep(kode,ordre,handling){
+ if(busy||!session)return;
+ if(!confirm(handling==='programmer'?'Har du programmert og skannet brikken med riktig ES-ID?':'Aktivere pilotbrikken i lukket test?'))return;
+ lock(true);
+ try{const r=await rpc('admin_pilotbrikkesteg',{p_kode:kode,p_handling:handling});await load();tab('orders');const d=[...$('orders-list').querySelectorAll('details')].find(d=>d.dataset.order===ordre);if(d)d.open=true;msg('✓ '+r.melding)}
+ catch(e){msg('Kunne ikke bekrefte: '+err(e),true)}finally{lock(false)}
+}
+$('pilot-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy||!session||!$('pilot-agree').checked)return;
+ if(!confirm('Opprette én gratis pilotordre med egne kontaktopplysninger?'))return;
+ lock(true);
+ try{const r=await rpc('admin_opprett_pilot',{p_navn:$('pilot-name').value.trim(),p_telefon:$('pilot-phone').value.trim(),p_farge:$('pilot-color').value});if(r?.pilot!==true)throw Error('Uventet svar.');await load();tab('orders');const d=[...$('orders-list').querySelectorAll('details')].find(d=>d.dataset.order===r.ordrenummer);if(d)d.open=true;msg('✓ Pilotordre: '+r.ordrenummer+' · '+r.brikkekoder.join(', ')+' · 0 kr.');}
+ catch(e){msg('Pilotordren kunne ikke bekreftes. Oppdater før nytt forsøk. '+err(e),true)}finally{lock(false)}
+});
+async function step(kode,ordrenummer,handling){
+ if(busy||!session||kode!=='ES-000002')return;
+ const question=({programmer:'Har du programmert den fysiske NFC-brikken og skannet den slik at ES-000002 vises?',aktiver:'Aktivere ES-000002 i testmodus? Dette sender ingen ekte varsler.',bekreft_sms:'Har den ekte test-SMS-en faktisk kommet frem?',bekreft_epost:'Har den ekte test-e-posten faktisk kommet frem?',godkjenn:'Godkjenne testbrikken? Ingen utsendelse skjer.'})[handling];if(!question)return;
+ if(!confirm(question))return;
+ lock(true);
+ try{
+  const result=await rpc('admin_brikkesteg',{p_kode:kode,p_handling:handling});
+  await load();tab('test');
+  for(const d of $('test-list').querySelectorAll('details'))if(d.dataset.order===ordrenummer)d.open=true;
+  msg('✓ '+(result.melding||'Teststeget er registrert.'));
+ }catch(e){msg('Steget kunne ikke bekreftes. Oppdater før nytt forsøk. '+err(e),true)}
+ finally{lock(false)}
+}
+async function sendNotice(kode,kanal){
+ if(busy||!session||kode!=='ES-000002'||!['sms','epost'].includes(kanal))return;
+ const label=kanal==='sms'?'SMS':'e-post';
+ if(!confirm('Send én ekte test-'+label+' til den eksisterende faste testmottakeren fra første sparkesykkeltest? Ingen ekte funnhendelse.'))return;
+ lock(true);msg('Sender manuell test-'+label+' …');
+ try{
+   const {data,error}=await sb.auth.getSession();if(error||!data.session?.access_token)throw new Error('Logg inn på nytt.');
+   const resp=await fetch(URL_PROJECT+'/functions/v1/min-elsykkel-id-varsling',{method:'POST',headers:{'Content-Type':'application/json',apikey:PUBLIC_KEY,Authorization:'Bearer '+data.session.access_token},body:JSON.stringify({kode,kanal,bekreft:true}),signal:AbortSignal.timeout(45000)});
+   let body={};try{body=await resp.json()}catch{}
+   if(!resp.ok||body.ok!==true||body.kanal!==kanal)throw new Error(typeof body.melding==='string'?body.melding:'Uventet svar (HTTP '+resp.status+').');
+   msg('✓ '+body.melding);
+ }catch(e){msg('Kontroller faktisk mottak før du prøver igjen. '+err(e),true)}
+ finally{lock(false)}
+}
+function renderInbox(){const root=$('inbox-list');root.replaceChildren();if(!requests.length){root.append(el('p','Ingen bestillingsforespørsler.'));return}for(const r of requests){const v=r.data||{};const {d,b}=detail((v.er_test===true?'TEST · ':'')+(v.navn||'Ukjent')+' · '+(r.status||'Ny'));const facts=el('div',undefined,'facts');for(const [k,value] of [['Mottatt',fmt(r.opprettet)],['E-post',v.epost],['Telefon',v.telefon],['Pakke',v.pakke==='one'?'Standard · 1 brikke':v.pakke==='family'?'Familie · 3 brikker':v.pakke],['Brikkefarge',v.brikkefarge],['Levering',v.levering==='pickup'?'Henting etter avtale':v.levering==='post'?'Post':v.levering],['Adresse',[v.adresse,v.postnummer,v.poststed].filter(Boolean).join(' ')||'–'],['E-postvarsel',v.er_test===true&&r.epoststatus==='akseptert'?'Akseptert':r.epoststatus],['Ordrenummer',r.ordrenummer]])fact(facts,k,value);b.append(facts);for(const a of v.sparkesykler||[])b.append(el('p',[a.merke,a.modell,a.farge,a.rammenummer||a.serienummer].filter(Boolean).join(' · ')));if((v.sparkesykler||[]).some(a=>a.har_bilde)){const pics=el('div');b.append(button('Vis bilder',async()=>{try{const result=await rpc('admin_foresporsel_bilder',{p_id:r.id});pics.replaceChildren();for(const img of result||[]){if(typeof img==='string'&&img.length<=320000&&/^[A-Za-z0-9+/]+={0,2}$/.test(img)){const p=el('img');p.className='photo';p.alt='Kundens sykkelbilde';p.src='data:image/jpeg;base64,'+img;pics.append(p)}}}catch(e){msg('Bilder kunne ikke hentes: '+err(e),true)}}),pics)}if(v.er_test===true&&['Ny','Klargjøres'].includes(r.status)&&!r.ordrenummer)b.append(button('Opprett testordre og ES-ID',()=>createFromInquiry(r.id),'btn'));
+if(r.ordrenummer)b.append(el('p','Tilknyttet ordre: '+r.ordrenummer,'fine'));
+root.append(d)}}
+async function createFromInquiry(id){
+ if(busy||!session)return;
+ if(!confirm('Opprette én testordre fra denne testforespørselen? Ingen varsling, betaling eller aktivering.'))return;
+ lock(true);
+ try{
+  const r=await rpc('admin_foresporsel_testordre',{p_id:id});
+  if(r?.er_test!==true||!r.ordrenummer||!Array.isArray(r.brikkekoder))throw Error('Uventet svar.');
+  await load();tab('test');
+  msg('✓ Testordre opprettet: '+r.ordrenummer+' · '+r.brikkekoder.join(', ')+'. Vent med programmering av den nye brikken.');
+  const d=[...$('test-list').querySelectorAll('details')].find(d=>d.dataset.order===r.ordrenummer);if(d)d.open=true;
+ }catch(e){msg('Kunne ikke bekrefte testordren. Oppdater først. '+err(e),true)}
+ finally{lock(false)}
+}
+
+function render(){$('pilot-form').hidden=orders.some(o=>o.pilot===true);$('count-test').textContent=tests.length;$('count-tags').textContent=tests.reduce((n,o)=>n+(o.brikker||[]).length,0);$('count-inbox').textContent=requests.filter(r=>r.status==='Ny').length;renderOrders($('test-list'),tests,true);renderOrders($('orders-list'),orders,false);renderInbox()}
+async function check(){if(!sb||busy)return;lock(true);try{const{data,error}=await sb.auth.getSession();if(error)throw error;if(!data.session){clear();msg('Du er ikke innlogget.');return}session=data.session;await load();$('login').hidden=true;$('admin').hidden=false;$('logout').hidden=false;$('account').textContent='Innlogget: '+(session.user.email||'Administrator');msg('Elsykkel-registeret er tilkoblet.')}catch(e){clear();msg('Kunne ikke hente registeret: '+err(e),true)}finally{lock(false)}}
+$('check').addEventListener('click',check);$('refresh').addEventListener('click',check);
+$('logout').addEventListener('click',async()=>{if(busy)return;lock(true);clear();try{await sb.auth.signOut({scope:'local'});msg('Logget ut av felles administrasjon.')}catch{msg('Kunne ikke fullføre utlogging. Lukk siden før du forlater maskinen.',true)}finally{lock(false)}});
+$('create').addEventListener('click',async()=>{if(busy||!session)return;if(!confirm('Opprette én fiktiv testbestilling? Ingen e-post eller SMS sendes.'))return;lock(true);try{const unique=crypto.randomUUID().slice(0,12).toUpperCase();const data={pakke:'standard',navn:'Demo Elsykkel',epost:'elsykkel@example.invalid',telefon:'00000000',brikkefarge:'Hvit',leveringsmate:'henting',brikker:[{merke:'Demo Cycle',modell:'City E1',farge:'Grønn',serienummer:'TEST-ES-'+unique}]};const result=await rpc('admin_opprett_testbestilling',{p_bestilling:data});await load();tab('test');msg('✓ Testbestilling opprettet: '+result.ordrenummer+' · '+(result.brikkekoder||[]).join(', ')+'. Ingen ekte varsler sendt.');if($('test-list').firstElementChild?.tagName==='DETAILS')$('test-list').firstElementChild.open=true}catch(e){msg('Bestilling kunne ikke bekreftes. Oppdater listen før nytt forsøk. '+err(e),true)}finally{lock(false)}});
+try{const{createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');sb=createClient(URL_PROJECT,PUBLIC_KEY,{auth:{persistSession:true,storageKey:'min-sparkesykkel-id-admin-auth',autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});sb.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){clear();msg('Økten er avsluttet. Logg inn på nytt.')}});await check()}catch(e){clear();msg('Kunne ikke starte administrasjon: '+err(e),true)}
+</script></body></html>
