@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Min ID – Administrasjonsportal</title>
+<style>
+:root{--ink:#16332f;--muted:#516763;--green:#17624e;--dark:#123a36;--line:#dce7e0;--paper:#f2f6f3;--white:#fff;--accent:#d5ec9b;--shadow:0 8px 28px #183b3310}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+a{color:inherit}a:focus-visible{outline:3px solid #bc6508;outline-offset:4px;border-radius:5px}
+.wrap{width:min(1100px,calc(100% - 48px));margin:auto}
+header{background:var(--dark);color:#fff;padding:20px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:13px}.mark{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:var(--accent);color:var(--dark);font-weight:850;font-size:19px;letter-spacing:-.06em}
+.brand strong{font-size:21px;display:block;line-height:1.2}.brand small{color:#d4e6dd;font-size:13px}
+.home{border:1px solid #77948b;border-radius:10px;padding:10px 15px;font-weight:650;text-decoration:none;font-size:14px}.home:hover{background:#ffffff16}
+[hidden]{display:none!important}
+.loginbox{max-width:660px;border:1px solid var(--line);background:#fff;border-radius:19px;padding:25px;box-shadow:var(--shadow);margin-bottom:22px}.loginbox h2{font-size:23px;margin:0 0 10px}.loginbox p{color:var(--muted);margin:0 0 14px}.loginbox label{display:block;font-weight:700;margin:0 0 5px}.loginbox input{width:100%;border:1px solid #a6bbb2;border-radius:10px;padding:13px;font:inherit;background:white}.loginbox form{display:grid;gap:10px}.loginbox button,.signout{font:inherit;font-weight:750;padding:12px 16px;border:0;border-radius:10px;color:#fff;background:var(--green);cursor:pointer}.loginbox button:disabled,.signout:disabled{opacity:.5;cursor:wait}.loginbox button:focus-visible,.signout:focus-visible{outline:3px solid #bc6508;outline-offset:3px}.loginbox .retry{background:#e8f3e9;color:var(--dark);margin-top:8px}.statusbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:22px;padding:14px 17px;background:#e3f0e5;border:1px solid #c3ddcd;border-radius:12px;flex-wrap:wrap}.statusbar strong{color:var(--green)}.loginbox [role=status]{margin-top:14px;margin-bottom:0;white-space:pre-line}.error{color:#a12530!important}.signout{background:#fff;color:var(--dark);border:1px solid var(--line)}
+main{padding:46px 0 40px}.intro{margin-bottom:29px}.intro h1{font-size:clamp(31px,4.5vw,45px);line-height:1.15;margin:0 0 12px;letter-spacing:-.045em}
+.intro p{font-size:17px;color:var(--muted);margin:0;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:19px;padding:23px;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--card-accent)}
+.animals{--card-accent:#519273;--tint:#e8f4ea}.scooter{--card-accent:#4183a5;--tint:#e8f2fa}.bike{--card-accent:#9b8a35;--tint:#f4f1df}
+.symbol{width:58px;height:58px;border-radius:16px;background:var(--tint);display:grid;place-items:center;font-size:30px;margin:4px 0 20px}
+.card h2{font-size:24px;margin:0 0 8px;line-height:1.18;letter-spacing:-.025em}
+.card p{margin:0 0 20px;color:var(--muted)}
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}.topics span{background:var(--tint);padding:5px 8px;border-radius:6px;font-size:13px;font-weight:650}
+.open{display:flex;text-align:center;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-radius:10px;color:white;background:var(--green);text-decoration:none;font-weight:750;margin-top:auto;min-height:48px}.open:hover{background:#0d473a}.open b{font-size:20px;line-height:1;font-weight:500}
+.sub{font-size:14px;margin:12px 0 0!important;line-height:1.4}
+.notes{margin-top:25px;padding:20px 22px;border-radius:15px;background:#fff;border:1px solid var(--line);display:flex;gap:14px;align-items:flex-start}.notes .lock{font-size:24px}.notes h2{font-size:17px;margin:0 0 5px}.notes p{color:var(--muted);margin:0;font-size:14px}
+.tools{margin:28px 0 0}.tools h2{font-size:17px;margin:0 0 8px}.tools a{font-weight:650;color:var(--green);text-underline-offset:4px;display:inline-block;min-height:44px;padding:8px 0}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.wrap{width:calc(100% - 32px)}header{padding:15px 0}.nav{gap:10px}.brand{gap:9px}.brand strong{font-size:17px}.brand small{font-size:11px}.mark{width:40px;height:40px;font-size:17px}.home{padding:9px 11px;font-size:13px;white-space:nowrap}main{padding-top:30px}.grid{grid-template-columns:1fr;gap:14px}.card{padding:20px}.symbol{margin-bottom:13px}.intro p{font-size:16px}.card h2{font-size:23px}.notes{padding:16px}}
+@media(prefers-reduced-motion:no-preference){.open,.home{transition:background-color .15s}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="brand"><span class="mark" aria-hidden="true">ID</span><div><strong>Min ID</strong><small>Administrasjonsportal</small></div></div>
+<a class="home" href="https://mindyreide.no/">Til nettsiden</a>
+</div></header>
+<main class="wrap">
+<section class="intro" aria-labelledby="heading"><h1 id="heading">Administrasjon</h1><p>Velg produktet du vil behandle bestillinger eller klargjøre NFC-brikker for.</p></section>
+<section class="loginbox" id="loginPanel" aria-labelledby="loginTitle">
+<h2 id="loginTitle">Felles innlogging</h2>
+<p>Logg inn med e-post én gang. Du kan bruke alle administrasjonssidene så lenge den samme innloggingsøkten er gyldig.</p>
+<form id="loginForm"><div><label for="email">E-postadresse</label><input id="email" type="email" autocomplete="email" required></div><button id="send" type="submit" disabled>Send innloggingslenke</button></form>
+<button id="retry" class="retry" type="button" disabled>Kontroller innlogging</button>
+<p id="loginMsg" role="status" aria-live="polite">Kontrollerer innlogging …</p><p style="margin:14px 0 0;font-size:14px"><a href="https://mindyreide.no/min-id-administrasjon.html">Åpne vanlig administrasjon</a> hvis innloggingen ikke fungerer.</p>
+</section>
+<div id="dashboard" hidden>
+<div class="statusbar"><div><strong>✓ Innlogget som administrator</strong><div style="font-size:13px;color:var(--muted)" id="account"></div></div><button class="signout" id="logout" type="button">Logg ut</button></div>
+<section class="grid" aria-label="Administrasjonssystemer">
+<article class="card animals">
+<div class="symbol" aria-hidden="true">🐾</div>
+<h2>Hund, katt og ting</h2>
+<div class="topics"><span>Hunde-ID</span><span>Katte-ID</span><span>Min Ting-ID</span></div>
+<p>Administrer alle tre produktene i den eksisterende felles administrasjonen. Velg riktig produktfane etter innlogging.</p>
+<a class="open" href="https://mindyreide.no/min-id-administrasjon.html">Åpne administrasjon <b aria-hidden="true">→</b></a>
+</article>
+<article class="card scooter">
+<div class="symbol" aria-hidden="true">🛴</div>
+<h2>Min Sparkesykkel-ID</h2>
+<p>Åpne kundeadministrasjonen for å behandle forespørsler, bestillinger og NFC-brikker.</p>
+<a class="open" href="https://mindyreide.no/ms-kundeadmin.html">Åpne administrasjon <b aria-hidden="true">→</b></a>
+</article>
+<article class="card bike">
+<div class="symbol" aria-hidden="true">🚲</div>
+<h2>Min Elsykkel-ID</h2>
+<p>Åpne den oppdaterte administrasjonen for elsykler, kundeordrer og brikkeklargjøring.</p>
+<a class="open" href="https://mindyreide.no/es-admin-v9.html">Åpne administrasjon <b aria-hidden="true">→</b></a>
+<p class="sub">Administrasjon, versjon 9</p>
+</article>
+</section>
+<section class="notes" aria-labelledby="login-note"><span class="lock" aria-hidden="true">🔒</span><div><h2 id="login-note">Felles innlogging</h2><p>Bruk samme nettleser. Gå tilbake hit med nettleserens tilbakeknapp. Hver administrasjonsside kontrollerer fremdeles tilgangen. Logg ut når du er ferdig på en delt PC.</p></div></section>
+<section class="tools" aria-labelledby="test-note"><h2 id="test-note">Testadministrasjon</h2><a href="https://mindyreide.no/ms-admin.html">Åpne sparkesykkelens testadministrasjon →</a></section>
+</div>
+</main>
+<footer><div class="wrap">Min ID · mindyreide.no</div></footer>
+<script type="module">
+const $=id=>document.getElementById(id);
+const STORAGE='min-sparkesykkel-id-admin-auth';
+const RETURN_FLAG='min-id-adminportal-return';
+const REDIRECT='https://mindyreide.no/min-id-administrasjon.html';
+let sb=null,busy=false,sequence=0,storageOK=false;
+function msg(text,error=false){$('loginMsg').textContent=text;$('loginMsg').classList.toggle('error',error)}
+function showLogin(){ $('dashboard').hidden=true;$('account').textContent='';$('loginPanel').hidden=false }
+function showDashboard(user){ $('account').textContent=user.email||'Administrator';$('loginPanel').hidden=true;$('dashboard').hidden=false }
+function lock(v){busy=v;$('send').disabled=v||!sb||!storageOK;$('retry').disabled=v||!sb;$('logout').disabled=v;}
+async function check(){
+ if(!sb||busy)return;
+ const run=++sequence;lock(true);
+ try{
+  const {data:{session},error}=await sb.auth.getSession();if(error)throw error;
+  if(run!==sequence)return;
+  if(!session){showLogin();msg(storageOK?'Du er ikke innlogget.':'Nettleseren tillater ikke lagring av innlogging. Bruk et vanlig nettleservindu.',!storageOK);return}
+  const {data:{user},error:ue}=await sb.auth.getUser();if(ue||!user)throw ue||new Error('Økten kunne ikke bekreftes.');
+  const {data:admin,error:ae}=await sb.rpc('min_id_er_admin');if(ae)throw ae;
+  if(run!==sequence)return;
+  if(admin!==true){showLogin();msg('Denne kontoen har ikke administratortilgang.',true);return}
+  showDashboard(user);
+ }catch(e){if(run===sequence){showLogin();msg('Kunne ikke kontrollere innloggingen. Trykk Kontroller innlogging og prøv igjen.',true)}}
+ finally{lock(false)}
+}
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!sb||busy||!storageOK)return;lock(true);msg('Sender innloggingslenke …');
+ try{
+   localStorage.setItem(RETURN_FLAG,String(Date.now()));
+   const {error}=await sb.auth.signInWithOtp({email:$('email').value.trim(),options:{shouldCreateUser:false,emailRedirectTo:REDIRECT}});
+   if(error)throw error;
+   msg('Åpne innloggingslenken i e-posten. Du skal komme tilbake hit når innloggingen er bekreftet. Hvis den vanlige administrasjonen åpnes, trykk Til felles administrasjon.');
+ }catch(e){try{localStorage.removeItem(RETURN_FLAG)}catch{}msg('Kunne ikke sende innloggingslenke. Kontroller e-postadressen og prøv igjen senere.',true)}
+ finally{lock(false)}
+});
+$('retry').addEventListener('click',check);
+$('logout').addEventListener('click',async()=>{
+ if(!sb||busy)return;++sequence;lock(true);showLogin();
+ try{const {error}=await sb.auth.signOut({scope:'local'});if(error)throw error;try{localStorage.removeItem(RETURN_FLAG)}catch{}msg('Du er logget ut.')}
+ catch(e){msg('Utlogging kunne ikke bekreftes. Prøv igjen fra administrasjonssiden eller lukk nettleseren på en delt PC.',true)}
+ finally{lock(false)}
+});
+try{
+ try{const k='min-id-storage-test';localStorage.setItem(k,'1');storageOK=localStorage.getItem(k)==='1';localStorage.removeItem(k)}catch{}
+ const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+ sb=createClient('https://kxudiviidwwwclbzgdyx.supabase.co','sb_publishable_EaSgrgWqXKnaRRRkKparWA_ZmmRG8QH',{auth:{persistSession:true,storageKey:STORAGE,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
+ sb.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){++sequence;showLogin();msg('Du er logget ut.')}else if(event==='SIGNED_IN'){setTimeout(()=>{if(!busy)check()},0)}});
+ window.addEventListener('pageshow',e=>{if(e.persisted){showLogin();check()}});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('dashboard').hidden)check()});
+ await check();
+}catch(e){showLogin();msg('Kunne ikke starte innlogging. Kontroller internettforbindelsen, og last siden på nytt.',true)}
+</script>
+</body>
+</html>
